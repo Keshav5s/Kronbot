@@ -26,7 +26,7 @@ from pypdf import PdfReader
 # If you set GEMINI_API_KEY as an environment variable (Vercel > Settings >
 # Environment Variables) it is used instead of the value below.
 GEMINI_API_KEY = os.environ.get(
-    "GEMINI_API_KEY", "AQ.Ab8RN6KgEcZpxtTFpCz5Ok7JAJjBPiMgTzjzK2593RRwAKfGxg"
+    "GEMINI_API_KEY", "AQ.Ab8RN6K2Rf_FQGveNu3DTX9R3V6iBF6OtvKGlEwQjW2EPC5s2A"
 )
 
 APP_NAME = "Kronbot"
