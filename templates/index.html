@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }}: chat with your documents</title>
+  <meta name="description" content="{{ app_name }} answers questions using only the documents you upload, and shows the passage behind every answer.">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-max-mb="{{ max_mb }}">
+  <div class="app">
+    <aside class="sources" id="sources" aria-label="Sources">
+      <div class="brand">
+        <span class="mark">K</span>
+        <span class="name">{{ app_name }}</span>
+        <span class="ver">{{ version }}</span>
+        <button class="ghost close-mobile" id="close-sources" type="button">Done</button>
+      </div>
+
+      <h2>Sources</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.csv" hidden>
+        <strong>Add documents</strong>
+        <span>PDF, DOCX, TXT or MD. Up to {{ max_mb }} MB each.</span>
+      </label>
+
+      <ul class="doclist" id="doclist"></ul>
+      <p class="hint" id="dochint">Answers use only the ticked sources. Untick all to ask general questions.</p>
+
+      <button class="ghost" id="clear" type="button">Clear chat</button>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="ghost" id="open-sources" type="button">Sources <span id="count">0</span></button>
+        <span class="name">{{ app_name }}</span>
+      </header>
+
+      <section class="thread" id="thread" aria-live="polite">
+        <div class="empty" id="empty">
+          <h1>Ask your documents</h1>
+          <p>Ask anything, or add a PDF, Word file or text file to get answers only from your sources, with links to the passage used.</p>
+        </div>
+      </section>
+
+      <form class="composer" id="composer">
+        <textarea id="q" rows="1" maxlength="2000" placeholder="Ask anything, or add a document" aria-label="Your question"></textarea>
+        <button id="send" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <dialog id="passage">
+    <div class="p-head">
+      <strong id="p-title"></strong>
+      <button class="ghost" id="p-close" type="button">Close</button>
+    </div>
+    <p id="p-body"></p>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+    </html>
